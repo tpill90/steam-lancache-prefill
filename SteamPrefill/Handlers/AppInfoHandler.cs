@@ -54,8 +54,8 @@
             var initialAppIdLoadTimer = Stopwatch.StartNew();
 
             var filteredAppIds = appIds.Where(e => !LoadedAppInfos.ContainsKey(e))
-                                                .Distinct()
-                                                .ToList();
+                                       .Distinct()
+                                       .ToList();
 
             // Breaking into at most 10 concurrent batches
             int batchSize = (filteredAppIds.Count / 10) + 1;
@@ -197,33 +197,35 @@
         /// </summary>
         public async Task<List<AppInfo>> GetAvailableGamesByIdAsync(List<uint> appIds)
         {
+            //TODO maybe add a call to retreive app metadata async here so that you don't need to remember to do it manually
             var appInfos = new List<AppInfo>();
-        
+
             foreach (var appId in appIds)
             {
+                // TODO not in love with the way that this is being done here,  but can figure out a better fix later.
+                // This fixes https://github.com/tpill90/steam-lancache-prefill/issues/457
+
                 // Check whether metadata has already been loaded.
                 if (!LoadedAppInfos.TryGetValue(appId, out var appInfo))
                 {
                     // Request metadata individually if it wasn't loaded previously.
                     await AppInfoRequestAsync(new List<uint> { appId });
-        
+
                     // Steam may not return metadata for every requested ID.
                     if (!LoadedAppInfos.TryGetValue(appId, out appInfo))
                     {
-                        _ansiConsole.LogMarkupLine(
-                            $"WARNING: Steam returned no AppInfo for App ID {appId}. Skipping."
-                        );
-        
+                        _ansiConsole.LogMarkupVerbose(LightYellow($"Steam returned no AppInfo for App ID {Magenta(appId)}. Skipping."));
+
                         continue;
                     }
                 }
-        
+
                 appInfos.Add(appInfo);
             }
-        
+
             // We'll filter out some specific non-game appids which would otherwise be included.
             var excludedAppIds = Enum.GetValues(typeof(ExcludedAppId)).Cast<uint>().ToList();
-        
+
             var filteredGames = appInfos.Where(e => (e.Type == AppType.Game || e.Type == AppType.Beta || e.Type == AppType.Demo)
                                                     && (e.ReleaseState != ReleaseState.Unavailable && e.ReleaseState != ReleaseState.Disabled)
                                                     && e.SupportsWindows
@@ -232,7 +234,8 @@
                                         .Where(e => !e.Categories.Contains(Category.Mods) && !e.Categories.Contains(Category.ModsHL2))
                                         .OrderBy(e => e.Name, StringComparer.OrdinalIgnoreCase)
                                         .ToList();
-        
+
             return filteredGames;
         }
+    }
 }
