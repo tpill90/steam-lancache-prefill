@@ -22,11 +22,11 @@ script_dir = str(Path(__file__).resolve().parent)
 #endregion
 
 # Specifies the directory that is holding the input .ansi files to be processed
-# inputDirectory = f"{script_dir}/img"
-inputDirectory = f"{script_dir}/mkdocs/images"
+inputDirectory = f"{script_dir}/img"
+a2svg.renderAnsiToSVG(inputDirectory)
 
-# TODO document the output dir
+inputDirectory = f"{script_dir}/mkdocs/images"
 a2svg.renderAnsiToSVG(inputDirectory)
 
 # Opens the specified file in the browser automatically after each run, to display the changes immediately.  Helpful for debugging or updating a .ansi file
-os.system(f'start {inputDirectory}/svg/overview.svg')
+# os.system(f'start {inputDirectory}/svg/overview.svg')
