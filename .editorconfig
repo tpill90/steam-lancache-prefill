@@ -17,14 +17,12 @@ tab_size = 4
 indent_style = space
 indent_size = 2
 
-# .NET formatting rules.  See https://docs.microsoft.com/en-us/dotnet/fundamentals/code-analysis/style-rules/formatting-rules
-# Resharper Rules. See https://www.jetbrains.com/help/resharper/EditorConfig_Index.html
+# https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/style-rules/csharp-formatting-options
 [*.cs]
-# TODO change this to tab in all projects.
 indent_style = space
 indent_size = 4
 
-# -----  Resharper Rules -----
+# -----  Resharper Rules ----- https://www.jetbrains.com/help/resharper/EditorConfig_Index.html
 # https://www.jetbrains.com/help/resharper/EditorConfig_CSHARP_CSharpIndentStylePageSchema.html#resharper_csharp_align_linq_query
 align_linq_query = true
 align_multiline_calls_chain = true
@@ -38,6 +36,7 @@ resharper_js_brace_style = next_line
 resharper_member_can_be_made_static_local_highlighting = none
 space_between_attribute_sections = false
 
+# -----  Code Quality Rules ----- https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/quality-rules/
 
 # CA1002: Do not expose generic lists
 dotnet_diagnostic.CA1002.severity = none
@@ -87,6 +86,8 @@ dotnet_diagnostic.cs1998.severity = error
 # CS4014: Because this call is not awaited, execution of the current method continues before the call is completed
 dotnet_diagnostic.cs4014.severity = error
 
+# -----  Code Style Rules ----- https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/style-rules/language-rules
+
 # IDE0008 - Use explicit type instead of 'var'
 # - No idea why it is now recommending you to not use var anymore.  So disabling it.
 dotnet_diagnostic.IDE0008.severity = none
@@ -94,6 +95,14 @@ dotnet_diagnostic.IDE0008.severity = none
 # IDE0028: Simplify collection initialization
 # - Not a fan of the syntax, feels a little bit too terse
 dotnet_style_prefer_collection_expression = false
+
+# IDE0057: Substring can be simplified
+# - input.Substring(0, 64) is clearer to me than input[..64]
+dotnet_diagnostic.IDE0057.severity = none
+
+# IDE0071: Interpolation can be simplified
+# - I find that .ToString("format") is clearer than omitting .ToString() and only keeping the format.
+dotnet_diagnostic.IDE0071.severity = none
 
 # IDE0074: Use compound assignment
 # - I'm not a big fan of this syntax, I find it a bit difficult to read similarly how I find ternary operators difficult to read.

@@ -1,4 +1,5 @@
 ﻿using Moq;
+using Spectre.Console;
 using Spectre.Console.Testing;
 using SteamKit2;
 using SteamPrefill.Handlers;
@@ -16,7 +17,7 @@ namespace SteamPrefill.Test
 
         public DepotHandlerTests()
         {
-            Steam3Session steam3 = new Steam3Session(null);
+            Steam3Session steam3 = new Steam3Session(AnsiConsole.Console);
             // User will always have access to every depot
             steam3.LicenseManager._userLicenses.OwnedDepotIds.Add(123);
             // User will always have access to this app

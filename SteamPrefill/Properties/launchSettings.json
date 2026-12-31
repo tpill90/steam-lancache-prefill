@@ -46,7 +46,7 @@
     },
     "Stats": {
       "commandName": "Project",
-      "commandLineArgs": "status --nocache"
+      "commandLineArgs": "select-apps status --nocache"
     },
     "Clear Temp": {
       "commandName": "Project",
